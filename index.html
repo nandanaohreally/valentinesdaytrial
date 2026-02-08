@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine?</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        text-align: center;
+        overflow-x: hidden;
+    }
+
+    .container {
+        padding: 30px;
+        max-width: 600px;
+        margin: auto;
+    }
+
+    h1 {
+        color: #ff4b6e;
+    }
+
+    p {
+        font-size: 18px;
+        color: #444;
+        line-height: 1.6;
+    }
+
+    /* Slideshow */
+    .slideshow {
+        position: relative;
+        max-width: 100%;
+        margin: 20px auto;
+    }
+
+    .slide {
+        display: none;
+    }
+
+    .slide img {
+        width: 100%;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    /* Buttons */
+    .buttons {
+        margin-top: 30px;
+        position: relative;
+        height: 100px;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        margin: 10px;
+        transition: 0.3s;
+    }
+
+    .yes {
+        background: #ff4b6e;
+        color: white;
+    }
+
+    .yes:hover {
+        transform: scale(1.1);
+    }
+
+    .no {
+        background: #ccc;
+        position: absolute;
+    }
+
+    #response {
+        margin-top: 20px;
+        font-size: 22px;
+        color: #ff4b6e;
+        font-weight: bold;
+    }
+
+    /* Hearts */
+    .heart {
+        position: fixed;
+        color: red;
+        font-size: 20px;
+        animation: float 4s linear infinite;
+    }
+
+    @keyframes float {
+        from {
+            transform: translateY(100vh);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-10vh);
+            opacity: 0;
+        }
+    }
+
+    /* Pop animation for text */
+    @keyframes pop {
+        0% {
+            transform: scale(0.5);
+            opacity: 0;
+        }
+        70% {
+            transform: scale(1.2);
+            opacity: 1;
+        }
+        100% {
+            transform: scale(1);
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Jyoish ❤️</h1>
+
+    <div class="slideshow">
+        <div class="slide">
+            <img src="C:\Users\HP\OneDrive\Desktop\valentines\theatre.png" alt="Victoria">
+        </div>
+        <div class="slide">
+            <img src="C:\Users\HP\OneDrive\Desktop\valentines\train.png" alt="Train">
+        </div>
+        <div class="slide">
+            <img src="C:\Users\HP\OneDrive\Desktop\valentines\victoria.png" alt="Theatre">
+        </div>
+    </div>
+
+    <p>
+        Every time I look at your brown eyes,  
+        I feel this calm warmth I can’t explain.  
+        Your voice, your smile, your presence…  
+        they make distance feel smaller than it really is.
+        <br><br>
+        Those late-night calls with you are my favorite part of the day.  
+        And the moment I finally hug you after being apart…  
+        that first hug feels like home, like the world is finally right again.
+        <br><br>
+        You’re my comfort, my happiness, and my favorite person.
+    </p>
+
+    <h2>Will you be my Valentine?</h2>
+
+    <div class="buttons">
+        <button class="yes" onclick="sayYes()">Yes 💖</button>
+        <button class="no" id="noBtn">No 😢</button>
+    </div>
+
+    <div id="response"></div>
+</div>
+
+<script>
+/* Slideshow */
+let slideIndex = 0;
+const slides = document.querySelectorAll(".slide");
+
+function showSlides() {
+    slides.forEach(slide => slide.style.display = "none");
+    slideIndex++;
+    if (slideIndex > slides.length) slideIndex = 1;
+    slides[slideIndex - 1].style.display = "block";
+    setTimeout(showSlides, 2500);
+}
+showSlides();
+
+/* Yes button */
+function sayYes() {
+    const response = document.getElementById("response");
+    response.innerText = "You're the best bf ever 💖";
+    response.style.fontSize = "26px";
+    response.style.color = "#ff2c55";
+    response.style.animation = "pop 0.6s ease";
+    createHearts();
+}
+
+/* No button runs away */
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * 250;
+    const y = Math.random() * 80;
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+/* Hearts animation */
+function createHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerText = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+    }, 200);
+}
+</script>
+
+</body>
+</html>
